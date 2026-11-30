@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>활동 – 아이스크림의 수요 법칙</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4effb;--card:#fff;--ink:#2a2140;--sub:#6c6185;--p:#6d3fc0;--p2:#9b79e0;--ps:#ece3fa;--pl:#d9c8f3;--red:#e11d2e;--gray:#9a93a8;--ok:#2f7d4f;--okbg:#e6f5ec;--no:#9a3b1f;--nobg:#fdeee8;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17121f;--card:#211a2e;--ink:#efe9fb;--sub:#b2a7c9;--p:#b794f4;--p2:#8d6bd6;--ps:#31264a;--pl:#4a3a6b;--red:#ff5a67;--gray:#8a8299;--ok:#7fdca1;--okbg:#1d3326;--no:#ffa98a;--nobg:#3a2420}}
+:root[data-theme="dark"]{--bg:#17121f;--card:#211a2e;--ink:#efe9fb;--sub:#b2a7c9;--p:#b794f4;--p2:#8d6bd6;--ps:#31264a;--pl:#4a3a6b;--red:#ff5a67;--gray:#8a8299;--ok:#7fdca1;--okbg:#1d3326;--no:#ffa98a;--nobg:#3a2420}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;padding:14px}
+.frame{max-width:1040px;margin:26px auto 0;background:var(--card);border:4px solid var(--pl);border-radius:30px;padding:46px 18px 22px;position:relative}
+.tab{position:absolute;left:18px;top:-24px;display:flex;align-items:flex-end;gap:12px}
+.tab b{background:var(--p);color:#fff;font-size:18px;padding:10px 16px 8px;border-radius:14px 14px 4px 14px;font-weight:800}
+.tab h1{margin:0;font-size:clamp(20px,4.6vw,27px);font-weight:800;background:var(--card);padding:0 8px;line-height:1.3}
+.tag{position:absolute;right:26px;top:-13px;background:var(--card);padding:0 8px;font-size:12px;font-weight:700;color:var(--p)}
+.lead{display:flex;gap:10px;font-weight:700;margin:0 0 18px;font-size:clamp(15px,3.6vw,17px)}
+.lead i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--p);margin-top:10px}
+.grid{display:grid;gap:18px 26px;grid-template-columns:1fr;grid-template-areas:"s1" "table" "graph" "s2"}
+@media (min-width:900px){.grid{grid-template-columns:230px minmax(0,1fr) 270px;grid-template-areas:"table graph s1" "table graph s2";align-items:start}}
+.s1{grid-area:s1}.s2{grid-area:s2}.tb{grid-area:table}.gr{grid-area:graph}
+.step{display:flex;gap:10px;font-size:clamp(15px,3.6vw,17px);font-weight:500}
+.step .n{flex:none;font-size:30px;font-weight:800;color:var(--p);line-height:1.1}
+.step p{margin:4px 0 0}
+table{width:100%;border-collapse:collapse;font-size:17px;text-align:center}
+th{background:var(--ps);color:var(--p);padding:9px 6px;font-weight:700}
+th:first-child{border-radius:12px 0 0 12px}th:last-child{border-radius:0 12px 12px 0}
+td{padding:11px 6px;border-bottom:2px solid var(--pl);font-variant-numeric:tabular-nums}
+td:first-child{border-right:2px solid var(--pl)}
+tr:last-child td{border-bottom:3px solid var(--pl)}
+td .mk{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:6px;opacity:0;vertical-align:middle}
+tr.on .mk{opacity:1}
+.cap{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--sub);margin:10px 0 0}
+.cap::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--p2)}
+svg{width:100%;height:auto;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.gl{stroke:var(--pl);stroke-width:1.2;stroke-dasharray:2 4}
+.ax{stroke:var(--ink);stroke-width:1.8;fill:none}
+.tx{fill:var(--sub);font-size:13px;font-family:inherit}
+.tt{fill:var(--ink);font-size:14px;font-weight:700;font-family:inherit}
+.hit{fill:var(--pl);opacity:.7}
+.dot{fill:var(--red);stroke:var(--card);stroke-width:2.5}
+.bad{fill:var(--card);stroke:var(--gray);stroke-width:2.5;stroke-dasharray:3 3}
+.curve{fill:none;stroke:var(--red);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.curve.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr .9s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.curve.draw{animation:none;stroke-dashoffset:0}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.msg{font-size:14px;font-weight:500;color:var(--sub);margin:0}
+.msg.ok{color:var(--ok);font-weight:700}.msg.no{color:var(--no)}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 16px;font-weight:700}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--p2);outline-offset:2px}
+.ghost{background:var(--ps);color:var(--p)}
+.main{background:var(--p);color:#fff}
+textarea{width:100%;min-height:96px;margin:10px 0 8px;padding:12px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--pl);border-radius:14px;resize:vertical}
+.fb{margin-top:10px;padding:12px 14px;border-radius:14px;font-size:15px;font-weight:500;display:none}
+.fb.ok{display:block;background:var(--okbg);color:var(--ok)}
+.fb.no{display:block;background:var(--nobg);color:var(--no)}
+</style>
+</head>
+<body>
+<main class="frame">
+  <div class="tab"><b>활동</b><h1>아이스크림의 수요 법칙</h1></div>
+  <span class="tag">정보 활용 능력</span>
+  <p class="lead"><i></i><span>가격의 변화에 따라 수요자들이 하루에 사 먹으려는 아이스크림의 수요량을 그래프로 나타내 보자.</span></p>
+
+  <div class="grid">
+    <div class="step s1"><span class="n">1</span><p>아이스크림 수요표를 보고 수요 곡선을 그려 보자. 그래프의 격자에서 수요표의 점을 눌러 찍어 보세요.</p></div>
+
+    <div class="tb">
+      <table aria-label="아이스크림 수요표">
+        <thead><tr><th>가격(원)</th><th>수요량(개)</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="cap">아이스크림 수요표</p>
+    </div>
+
+    <div class="gr">
+      <svg id="g" viewBox="0 0 470 360" role="img" aria-label="가격과 수요량 그래프. 격자의 교점을 눌러 점을 찍습니다."></svg>
+      <p class="cap">아이스크림 수요 그래프</p>
+      <div class="bar">
+        <p class="msg" id="gm" role="status">격자의 교점을 눌러 점을 찍어 보세요. 다시 누르면 지워져요.</p>
+        <button class="ghost" id="reset" type="button">다시 하기</button>
+      </div>
+    </div>
+
+    <div class="step s2" style="flex-direction:column">
+      <div style="display:flex;gap:10px"><span class="n">2</span><p>완성된 그래프를 보고 아이스크림의 가격과 수요량의 관계를 설명해 보자.</p></div>
+      <div>
+        <textarea id="ans" aria-label="가격과 수요량의 관계" placeholder="가격과 수요량의 관계를 내 말로 써 보세요."></textarea>
+        <button class="main" id="chk" type="button">정답 확인</button>
+        <div class="fb" id="fb" role="status"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var DATA=[[2000,500],[2500,400],[3000,300],[3500,200],[4000,100]]; // [가격, 수요량]
+  var X0=70,XS=62,Y0=320,SNAP=30;
+  function px(q){return X0+q/100*XS}
+  function py(p){return 270-(p-2000)*0.12}
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+  var NS="http://www.w3.org/2000/svg";
+  var svg=document.getElementById("g");
+  var placed={}; var wasDone=false;
+
+  // table
+  var tb=document.getElementById("rows");
+  DATA.forEach(function(d,i){
+    var tr=document.createElement("tr"); tr.id="r"+i;
+    tr.innerHTML='<td>'+fmt(d[0])+'</td><td><span class="mk"></span>'+d[1]+'</td>';
+    tb.appendChild(tr);
+  });
+
+  // static graph
+  var s='';
+  for(var q=100;q<=500;q+=100) s+='<line class="gl" x1="'+px(q)+'" y1="30" x2="'+px(q)+'" y2="'+Y0+'"/>';
+  for(var p=2000;p<=4000;p+=500) s+='<line class="gl" x1="'+X0+'" y1="'+py(p)+'" x2="'+(px(500)+4)+'" y2="'+py(p)+'"/>';
+  s+='<path class="ax" d="M'+X0+' '+Y0+' V296 l-6 -5 l12 -8 l-6 -5 V270 M'+X0+' 270 V18 M'+(X0-5)+' 24 L'+X0+' 16 L'+(X0+5)+' 24"/>';
+  s+='<path class="ax" d="M'+X0+' '+Y0+' H'+(px(500)+30)+' M'+(px(500)+24)+' '+(Y0-5)+' L'+(px(500)+31)+' '+Y0+' L'+(px(500)+24)+' '+(Y0+5)+'"/>';
+  for(p=2000;p<=4000;p+=500) s+='<text class="tx" x="'+(X0-8)+'" y="'+(py(p)+4)+'" text-anchor="end">'+fmt(p)+'</text>';
+  s+='<text class="tx" x="'+(X0-8)+'" y="'+(Y0+4)+'" text-anchor="end">0</text>';
+  for(q=100;q<=500;q+=100) s+='<text class="tx" x="'+px(q)+'" y="'+(Y0+20)+'" text-anchor="middle">'+q+'</text>';
+  s+='<text class="tt" x="'+X0+'" y="10" text-anchor="middle">가격(원)</text>';
+  s+='<text class="tt" x="'+(px(500)+36)+'" y="'+(Y0+4)+'">수요량</text><text class="tx" x="'+(px(500)+36)+'" y="'+(Y0+19)+'">(개)</text>';
+  s+='<g id="dyn"></g>';
+  svg.innerHTML=s;
+  var dyn=svg.querySelector("#dyn");
+
+  function isGood(q,p){return DATA.some(function(d){return d[0]===p&&d[1]===q})}
+  function render(){
+    var h='',good=[],bad=0;
+    Object.keys(placed).forEach(function(k){
+      var a=k.split(",").map(Number),q=a[0],p=a[1];
+      if(isGood(q,p)) good.push([q,p]); else bad++;
+    });
+    var done=good.length===DATA.length&&bad===0;
+    if(done){
+      good.sort(function(a,b){return a[0]-b[0]});
+      h+='<polyline class="curve'+(wasDone?'':' draw')+'" pathLength="1" points="'+good.map(function(g){return px(g[0])+','+py(g[1])}).join(' ')+'"/>';
+    }
+    Object.keys(placed).forEach(function(k){
+      var a=k.split(",").map(Number);
+      h+='<circle class="'+(isGood(a[0],a[1])?'dot':'bad')+'" cx="'+px(a[0])+'" cy="'+py(a[1])+'" r="9"/>';
+    });
+    dyn.innerHTML=h;
+    wasDone=done;
+    DATA.forEach(function(d,i){
+      document.getElementById("r"+i).classList.toggle("on",!!placed[d[1]+","+d[0]]);
+    });
+    var m=document.getElementById("gm"),t,c="msg";
+    var total=good.length+bad;
+    if(done){t="수요 곡선 완성! 이제 2번 질문에 답해 보세요.";c="msg ok"}
+    else if(bad){t="수요표에 없는 점이 있어요. 점선 표시 점을 눌러 지워 보세요.";c="msg no"}
+    else if(total===0){t="격자의 교점을 눌러 점을 찍어 보세요. 다시 누르면 지워져요."}
+    else {t="수요표의 점 "+good.length+"/"+DATA.length+"개를 찍었어요."}
+    m.textContent=t;m.className=c;
+  }
+
+  svg.addEventListener("click",function(e){
+    var r=svg.getBoundingClientRect();
+    var x=(e.clientX-r.left)*470/r.width,y=(e.clientY-r.top)*360/r.height;
+    var best=null,bd=1e9;
+    for(var q=100;q<=500;q+=100) for(var p=2000;p<=4000;p+=500){
+      var d=Math.hypot(px(q)-x,py(p)-y);
+      if(d<bd){bd=d;best=[q,p]}
+    }
+    if(best&&bd<=SNAP){
+      var k=best[0]+","+best[1];
+      if(placed[k]) delete placed[k]; else placed[k]=1;
+      render();
+    }
+  });
+  document.getElementById("reset").addEventListener("click",function(){placed={};wasDone=false;render()});
+
+  // answer check
+  var P=/가격|값|비용|요금|금액/, Q=/수요|사려|사는|산다|사먹|구매|소비|판매|팔리|주문/;
+  var DIR=/(비싸|비싼|상승|오르|오를|오른|올라|올리|올려|높|인상|증가|늘|많|더|커지|커진)|(하락|내리|내려|내린|낮|싸|싼|저렴|감소|줄|적|떨어|덜)/;
+  function dir(seg){
+    var m=DIR.exec(seg); if(!m) return 0;
+    var d=m[1]?1:-1;
+    if(/않|못/.test(seg)) d=-d;
+    return d;
+  }
+  function judge(text){
+    var s=text.replace(/\s+/g,"");
+    if(s.length<4) return "short";
+    if(/반비례/.test(s)&&!/않/.test(s)) return "ok";
+    var pi=s.search(P),qi=s.search(Q),a,b;
+    if(pi>=0&&qi>=0){
+      var cut=Math.max(pi,qi);
+      a=dir(s.slice(0,cut)); b=dir(s.slice(cut));
+    } else {
+      var all=[],rest=s,m;
+      while((m=DIR.exec(rest))){all.push(m[1]?1:-1);rest=rest.slice(m.index+m[0].length)}
+      a=all[0]||0;b=all[1]||0;
+    }
+    if(!a||!b) return "nodir";
+    return a!==b?"ok":"same";
+  }
+  var fb=document.getElementById("fb");
+  document.getElementById("chk").addEventListener("click",function(){
+    var r=judge(document.getElementById("ans").value),t,c="no";
+    if(r==="ok"){c="ok";t="정답이에요! 가격이 오르면 수요량은 줄어들고, 가격이 내리면 수요량은 늘어나요. 이것을 수요 법칙이라고 해요."}
+    else if(r==="short"){t="가격과 수요량의 관계를 문장으로 써 보세요."}
+    else if(r==="nodir"){t="가격이 변할 때 수요량이 어떻게 변하는지 함께 써 보세요."}
+    else {t="가격과 수요량이 같은 방향으로 움직인다고 썼어요. 그래프에서 가격이 오를 때 수요량이 어떻게 달라지는지 다시 살펴보세요."}
+    fb.textContent=t;fb.className="fb "+c;
+  });
+  render();
+})();
+</script>
+</body>
+</html>
